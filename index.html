@@ -354,6 +354,101 @@
         overflow: visible !important;
       }
     }
+
+    /* 全畫面閱讀模式 */
+    body.is-fullscreen {
+      overflow: hidden;
+    }
+    body.is-fullscreen header.no-print {
+      display: none !important;
+    }
+    body.is-fullscreen footer.no-print {
+      position: fixed;
+      bottom: 10px;
+      left: 50%;
+      transform: translateX(-50%);
+      z-index: 60;
+      width: auto;
+      padding: 0;
+      margin: 0;
+      background: rgba(35, 30, 27, 0.85);
+      backdrop-filter: blur(8px);
+      border: 1px solid rgba(255, 255, 255, 0.15);
+      border-radius: 999px;
+      padding: 6px 14px;
+      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.45);
+    }
+    body.is-fullscreen footer.no-print > div:first-child {
+      margin-bottom: 0;
+      gap: 10px;
+    }
+    body.is-fullscreen #mobile-hint,
+    body.is-fullscreen #thumb-strip {
+      display: none !important;
+    }
+    body.is-fullscreen .book-stage {
+      padding: 0;
+      width: 100vw;
+      height: 100vh;
+      align-items: stretch;
+    }
+    body.is-fullscreen .book-spread {
+      width: 100vw;
+      height: 100vh;
+      border-radius: 0;
+      box-shadow: none;
+    }
+    body.is-fullscreen .book-page {
+      height: 100vh;
+      padding: 1.5rem 2.25rem 4.75rem;
+      border-radius: 0 !important;
+    }
+    /* 全畫面右上角浮動退出按鈕 */
+    #exit-fullscreen-btn {
+      display: none;
+      position: fixed;
+      top: 14px;
+      right: 16px;
+      z-index: 70;
+      background: rgba(35, 30, 27, 0.85);
+      color: #faf6f0;
+      border: 1px solid rgba(255, 255, 255, 0.2);
+      border-radius: 999px;
+      padding: 7px 14px;
+      font-size: 12px;
+      font-weight: 500;
+      backdrop-filter: blur(8px);
+      box-shadow: 0 6px 20px rgba(0, 0, 0, 0.35);
+      cursor: pointer;
+    }
+    #exit-fullscreen-btn:hover {
+      background: rgba(184, 93, 59, 0.95);
+    }
+    body.is-fullscreen #exit-fullscreen-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+    @media (max-width: 900px) {
+      body.is-fullscreen {
+        overflow-y: auto;
+      }
+      body.is-fullscreen .book-stage {
+        height: auto;
+        min-height: 100vh;
+      }
+      body.is-fullscreen .book-spread {
+        width: 100vw;
+        height: auto;
+        min-height: 100vh;
+      }
+      body.is-fullscreen .book-page {
+        height: auto;
+        min-height: 100vh;
+        padding: 3.5rem 1.15rem 5rem;
+      }
+    }
+
   </style>
 </head>
 <body>
@@ -403,6 +498,11 @@
           ⬆ 匯入
         </button>
 
+        <!-- 全畫面切換 -->
+        <button id="fullscreen-btn" type="button" title="切換全畫面閱讀模式（Esc 可退出）" class="text-xs px-2.5 py-1.5 rounded-lg bg-white/10 hover:bg-white/20 border border-white/15 transition font-medium">
+          ⛶ 全畫面
+        </button>
+
         <!-- 列印整本 -->
         <button id="print-btn" type="button" class="text-xs px-3 py-1.5 rounded-lg bg-[#1e4e68] hover:bg-[#173d52] transition font-medium">
           🖨️ 列印手冊
@@ -410,6 +510,11 @@
       </div>
     </div>
   </header>
+
+  <!-- 全畫面模式專用的浮動退出按鈕 -->
+  <button id="exit-fullscreen-btn" type="button" class="no-print" aria-label="退出全畫面">
+    ✕ 退出全畫面
+  </button>
 
   <!-- 3D 翻頁書主舞台 -->
   <main class="book-stage no-print">
@@ -1577,6 +1682,41 @@
       document.getElementById('import-backup-input').click();
     });
     document.getElementById('print-btn').addEventListener('click', preparePrintPages);
+
+    // 全畫面閱讀模式切換（電腦版同時呼叫原生 Fullscreen API，iPhone Safari 則自動走滿版 CSS 模式）
+    function toggleFullscreen(forceState) {
+      const wantFull = typeof forceState === 'boolean'
+        ? forceState
+        : !document.body.classList.contains('is-fullscreen');
+
+      document.body.classList.toggle('is-fullscreen', wantFull);
+      const btn = document.getElementById('fullscreen-btn');
+      if (btn) btn.textContent = wantFull ? '✕ 退出全畫面' : '⛶ 全畫面';
+
+      if (wantFull) {
+        if (document.documentElement.requestFullscreen && !document.fullscreenElement) {
+          document.documentElement.requestFullscreen().catch(() => {});
+        }
+        showToast('已切換全畫面模式（點擊右上角或按 Esc 退出）');
+      } else {
+        if (document.exitFullscreen && document.fullscreenElement) {
+          document.exitFullscreen().catch(() => {});
+        }
+      }
+    }
+
+    document.getElementById('fullscreen-btn').addEventListener('click', () => toggleFullscreen());
+    document.getElementById('exit-fullscreen-btn').addEventListener('click', () => toggleFullscreen(false));
+    document.addEventListener('fullscreenchange', () => {
+      if (!document.fullscreenElement && document.body.classList.contains('is-fullscreen')) {
+        toggleFullscreen(false);
+      }
+    });
+    window.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape' && document.body.classList.contains('is-fullscreen')) {
+        toggleFullscreen(false);
+      }
+    });
 
     window.addEventListener('keydown', (e) => {
       const tag = document.activeElement && document.activeElement.tagName;
