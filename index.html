@@ -171,6 +171,11 @@
       object-fit: cover;
     }
 
+    .photo-frame[data-img-error]::before {
+      content: '⚠ 圖片載入失敗（網路或圖片連結問題），可按「更換本頁照片」自行上傳';
+      position: absolute; top: 10px; left: 10px; right: 10px; z-index: 1;
+      font-size: 11px; color: #fff; background: rgba(0,0,0,0.45); padding: 4px 8px; border-radius: 6px;
+    }
     /* 筆記輸入框 */
     .note-box {
       display: block;
@@ -994,7 +999,7 @@
             </div>
 
             <div class="photo-frame my-2" style="background: ${getFallbackBg(page.palette)};">
-              <img src="${photoSrc}" alt="${page.title}" onerror="this.style.display='none'" />
+              <img src="${photoSrc}" alt="${page.title}" onerror="this.style.display='none'; this.parentNode.setAttribute('data-img-error','1')" />
               <div class="absolute inset-x-0 bottom-0 bg-gradient-to-t from-black/65 via-black/20 to-transparent p-3 flex items-end justify-between gap-2">
                 <span class="text-white text-xs font-medium">${page.caption}</span>
                 <button type="button" onclick="triggerPhotoUpload('${page.id}')" class="no-print text-[11px] px-2.5 py-1 rounded-md bg-white/90 hover:bg-white text-[#2c2623] font-medium shadow">
@@ -1074,7 +1079,7 @@
 
             <!-- 照片區塊 -->
             <div class="photo-frame mb-3" style="background: ${getFallbackBg(page.palette)};">
-              <img src="${photoSrc}" alt="${page.title}" onerror="this.style.display='none'" />
+              <img src="${photoSrc}" alt="${page.title}" onerror="this.style.display='none'; this.parentNode.setAttribute('data-img-error','1')" />
               <div class="absolute inset-x-0 bottom-0 bg-gradient-to-t from-black/70 via-black/25 to-transparent p-2.5 flex items-end justify-between gap-2">
                 <span class="text-white text-[11px] leading-tight">${page.caption}</span>
                 <button type="button" onclick="triggerPhotoUpload('${page.id}')" class="no-print shrink-0 text-[10px] px-2 py-1 rounded bg-white/90 hover:bg-white text-[#2c2623] font-medium shadow">
@@ -1348,13 +1353,12 @@
           canvas.getContext('2d').drawImage(img, 0, 0, canvas.width, canvas.height);
           const data = canvas.toDataURL('image/jpeg', 0.8);
 
-          const prev = savedPhotos[pageId];
+          // 照片一定先顯示出來；即使瀏覽器不允許儲存，本次瀏覽仍會看到新照片
           savedPhotos[pageId] = data;
           if (storage.setObj(STORAGE_PHOTOS_KEY, savedPhotos)) {
             showToast('已更新並儲存本頁照片至瀏覽器！');
           } else {
-            if (prev === undefined) delete savedPhotos[pageId]; else savedPhotos[pageId] = prev;
-            showToast('瀏覽器儲存空間不足，無法儲存此照片。');
+            showToast('照片已更新，但瀏覽器無法儲存，重新整理後會消失。');
           }
           renderSpread();
         };
