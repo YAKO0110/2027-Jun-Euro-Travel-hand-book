@@ -449,6 +449,48 @@
       }
     }
 
+
+    /* 地圖頁專用樣式 */
+    .route-map-wrap {
+      position: relative;
+      flex: 1 1 0;
+      min-height: 360px;
+      border-radius: 10px;
+      overflow: hidden;
+      border: 1px solid var(--border-soft);
+      box-shadow: 0 2px 8px rgba(44, 38, 35, 0.12);
+      background: #e8e2d8;
+    }
+    #italy-route-map {
+      width: 100%;
+      height: 100%;
+      min-height: 360px;
+    }
+    @media (max-width: 900px) {
+      .route-map-wrap,
+      #italy-route-map {
+        flex: none;
+        height: 400px;
+        min-height: 400px;
+      }
+    }
+    .map-chip {
+      font-size: 10px;
+      padding: 3px 8px;
+      border-radius: 999px;
+      background: #fff;
+      border: 1px solid #d8cfc3;
+      color: #2c2623;
+      cursor: pointer;
+      white-space: nowrap;
+      transition: all 0.15s ease;
+    }
+    .map-chip:hover {
+      background: #1e4e68;
+      color: #fff;
+      border-color: #1e4e68;
+    }
+
   </style>
 </head>
 <body>
@@ -580,6 +622,14 @@
         palette: ['#1e4e68', '#b85d3b'],
         photoUrl: 'https://images.unsplash.com/photo-1533105079780-92b9be482077?auto=format&fit=crop&w=1000&q=80',
         caption: '地中海陽光與海岸線的十六日行旅'
+      },
+      {
+        id: 'map',
+        type: 'map',
+        label: '地圖',
+        shortTitle: '全覽地圖',
+        title: '16 日義大利行程全覽地圖',
+        subtitle: 'Southern Italy, Amalfi Coast, Sicily & Milan'
       },
       {
         id: 'd1',
@@ -1056,6 +1106,127 @@
       }
     ];
 
+    // 16 日行程地圖標記點（涵蓋所有義大利與西西里主要日期與景點）
+    const MAP_STOPS = [
+      { id: 'd3',  badge: 'D3',  date: '6/13', title: '巴里機場 Bari',          lat: 41.1389, lng: 16.7606, color: '#1e4e68', desc: '深夜飛抵南義普利亞大區門戶', targetPageId: 'd3' },
+      { id: 'd4a', badge: 'D4',  date: '6/14', title: '波利尼亞諾阿馬雷',       lat: 40.9963, lng: 17.2194, color: '#b85d3b', desc: '懸崖峽灣海灘 Lama Monachile', targetPageId: 'd4' },
+      { id: 'd4b', badge: 'D4',  date: '6/14', title: '阿爾貝羅貝洛',           lat: 40.7864, lng: 17.2409, color: '#b85d3b', desc: '世界遺產蘑菇屋 Trulli 聚落', targetPageId: 'd4' },
+      { id: 'd5',  badge: 'D5',  date: '6/15', title: '馬泰拉 Matera',          lat: 40.6663, lng: 16.6043, color: '#8d5524', desc: '薩西石窟古城與夜景', targetPageId: 'd5' },
+      { id: 'd6a', badge: 'D6',  date: '6/16', title: '龐貝古城 Pompeii',       lat: 40.7462, lng: 14.4989, color: '#5b6d52', desc: '西元 79 年火山掩埋古城', targetPageId: 'd6' },
+      { id: 'd6b', badge: 'D6',  date: '6/16', title: '蘇連多 Sorrento',        lat: 40.6263, lng: 14.3758, color: '#5b6d52', desc: '海邊懸崖夕陽與檸檬小鎮', targetPageId: 'd6' },
+      { id: 'd7a', badge: 'D7',  date: '6/17', title: '波西塔諾 Positano',      lat: 40.6281, lng: 14.4850, color: '#1e4e68', desc: '阿瑪菲海岸最經典彩色山城', targetPageId: 'd7' },
+      { id: 'd7b', badge: 'D7',  date: '6/17', title: '阿瑪菲 Amalfi',          lat: 40.6340, lng: 14.6027, color: '#1e4e68', desc: '主教座堂與航海共和國古城', targetPageId: 'd7' },
+      { id: 'd7c', badge: 'D7',  date: '6/17', title: '拉維洛 Ravello',         lat: 40.6489, lng: 14.6119, color: '#1e4e68', desc: '高空懸崖花園與海景', targetPageId: 'd7' },
+      { id: 'd8',  badge: 'D8-9',date: '6/18–19', title: '拿坡里 Napoli',       lat: 40.8518, lng: 14.2681, color: '#b85d3b', desc: '正宗披薩、考古博物館、夜臥火車出發', targetPageId: 'd8' },
+      { id: 'd10', badge: 'D10', date: '6/20', title: '陶爾米納 Taormina',      lat: 37.8516, lng: 15.2853, color: '#1e4e68', desc: '古希臘露天劇場、埃特納火山與美麗島', targetPageId: 'd10' },
+      { id: 'd11', badge: 'D11', date: '6/21', title: '卡塔尼亞 Catania',       lat: 37.5079, lng: 15.0830, color: '#b85d3b', desc: '魚市場與黑色火山岩大象噴泉', targetPageId: 'd11' },
+      { id: 'd12', badge: 'D12', date: '6/22', title: '巴勒莫 Palermo',         lat: 38.1157, lng: 13.3615, color: '#9c4a2d', desc: '諾曼王宮、帕拉提那禮拜堂、馬西莫劇院', targetPageId: 'd12' },
+      { id: 'd13', badge: 'D13', date: '6/23', title: '米蘭 Milan',             lat: 45.4642, lng: 9.1900,  color: '#5b6d52', desc: '米蘭大教堂、最後的晚餐、運河區', targetPageId: 'd13' },
+      { id: 'd14', badge: 'D14', date: '6/24', title: '科莫湖 Lake Como',       lat: 45.9869, lng: 9.2610,  color: '#1e4e68', desc: '瓦倫納與貝拉焦一日遊', targetPageId: 'd14' }
+    ];
+
+    let gmapInstance = null;
+    let gmapMarkers = {};
+    let gmapInfoWindow = null;
+
+    window.jumpToPageById = function(pageId) {
+      const idx = PAGES.findIndex(p => p.id === pageId);
+      if (idx >= 0) {
+        stopAutoplay();
+        goToPage(idx);
+      }
+    };
+
+    window.focusMapStop = function(stopId) {
+      if (!gmapInstance || !gmapMarkers[stopId]) return;
+      const stop = MAP_STOPS.find(s => s.id === stopId);
+      const marker = gmapMarkers[stopId];
+      gmapInstance.panTo(marker.getPosition());
+      gmapInstance.setZoom(10);
+      if (gmapInfoWindow && stop) {
+        gmapInfoWindow.setContent(`
+          <div style="font-family:'Inter','Noto Sans TC',sans-serif; padding:2px 4px; max-width:210px;">
+            <div style="display:flex;align-items:center;gap:6px;margin-bottom:4px;">
+              <span style="background:${stop.color};color:#fff;font-size:10px;font-weight:700;padding:1px 6px;border-radius:999px;">${stop.badge}</span>
+              <span style="font-size:11px;color:#635a53;font-weight:600;">${stop.date}</span>
+            </div>
+            <div style="font-size:13px;font-weight:700;color:#2c2623;margin-bottom:2px;">${stop.title}</div>
+            <div style="font-size:11px;color:#4a423c;margin-bottom:6px;line-height:1.4;">${stop.desc}</div>
+            <button type="button" onclick="jumpToPageById('${stop.targetPageId}')"
+              style="font-size:11px;background:#1e4e68;color:#fff;border:0;border-radius:6px;padding:3px 8px;cursor:pointer;">
+              前往該日行程 →
+            </button>
+          </div>
+        `);
+        gmapInfoWindow.open(gmapInstance, marker);
+      }
+    };
+
+    window.fitItalyMap = function() {
+      if (!gmapInstance || !window.google || !window.google.maps) return;
+      const bounds = new google.maps.LatLngBounds();
+      MAP_STOPS.forEach(s => bounds.extend({ lat: s.lat, lng: s.lng }));
+      gmapInstance.fitBounds(bounds, 36);
+    };
+
+    function initRouteMap() {
+      const el = document.getElementById('italy-route-map');
+      if (!el || !window.google || !window.google.maps) return;
+
+      gmapInstance = new google.maps.Map(el, {
+        center: { lat: 41.2, lng: 14.0 },
+        zoom: 6,
+        mapTypeControl: false,
+        streetViewControl: false,
+        fullscreenControl: true,
+        styles: [
+          { featureType: 'poi', stylers: [{ visibility: 'off' }] },
+          { featureType: 'water', elementType: 'geometry', stylers: [{ color: '#cfe0eb' }] },
+          { featureType: 'landscape', elementType: 'geometry', stylers: [{ color: '#f6f2eb' }] }
+        ]
+      });
+
+      gmapInfoWindow = new google.maps.InfoWindow();
+      gmapMarkers = {};
+
+      const pathCoords = MAP_STOPS.map(s => ({ lat: s.lat, lng: s.lng }));
+      new google.maps.Polyline({
+        path: pathCoords,
+        geodesic: true,
+        strokeColor: '#b85d3b',
+        strokeOpacity: 0.78,
+        strokeWeight: 3,
+        map: gmapInstance
+      });
+
+      MAP_STOPS.forEach(stop => {
+        const marker = new google.maps.Marker({
+          position: { lat: stop.lat, lng: stop.lng },
+          map: gmapInstance,
+          title: `${stop.badge} (${stop.date}) ${stop.title}`,
+          label: {
+            text: stop.badge.replace('D', ''),
+            color: '#ffffff',
+            fontSize: '10px',
+            fontWeight: 'bold'
+          },
+          icon: {
+            path: google.maps.SymbolPath.CIRCLE,
+            scale: stop.badge.length > 3 ? 13 : 11,
+            fillColor: stop.color,
+            fillOpacity: 1,
+            strokeColor: '#ffffff',
+            strokeWeight: 2
+          }
+        });
+
+        marker.addListener('click', () => focusMapStop(stop.id));
+        gmapMarkers[stop.id] = marker;
+      });
+
+      fitItalyMap();
+    }
+
     // =========================================================================
     // 2. 狀態管理與 localStorage（作為離線快取）
     // =========================================================================
@@ -1222,6 +1393,46 @@
         `;
       }
 
+      // 全覽地圖頁（封面第二頁）
+      if (page.type === 'map') {
+        return `
+          <div class="flex flex-col h-full gap-2.5">
+            <div class="shrink-0 pb-2 border-b border-[#e5dccf]/80">
+              <div class="flex items-center justify-between gap-2 mb-1">
+                <span class="text-xs font-bold px-2.5 py-0.5 rounded-full text-white bg-[#1e4e68]">
+                  ROUTE MAP ｜ D3 – D14
+                </span>
+                <button type="button" onclick="fitItalyMap()" class="no-print text-[11px] px-2.5 py-0.5 rounded-full bg-white hover:bg-[#efe6d8] border border-[#d8cfc3] text-[#2c2623] font-medium">
+                  ↺ 顯示全圖
+                </button>
+              </div>
+              <h2 class="font-serif-title text-xl sm:text-[21px] font-bold text-[#2c2623] leading-snug">
+                ${page.title}
+              </h2>
+              <p class="text-[11px] text-[#635a53]">點擊地圖標記或下方日期標籤，即可查看景點說明與跳轉頁面（D1–D2 羽田／哥本哈根、D15–D16 返程）。</p>
+            </div>
+
+            <div class="route-map-wrap">
+              <div id="italy-route-map"></div>
+            </div>
+
+            <div class="shrink-0">
+              <div class="flex flex-wrap gap-1.5 max-h-[82px] overflow-y-auto py-1">
+                ${MAP_STOPS.map(s => `
+                  <button type="button" onclick="focusMapStop('${s.id}')" class="map-chip">
+                    <span class="font-bold" style="color:${s.color};">${s.badge}</span> ${s.date} ${s.title.split(' ')[0]}
+                  </button>
+                `).join('')}
+              </div>
+              <div class="flex items-center justify-between border-t border-[#e5dccf] mt-2 pt-2 text-[11px] text-[#7a6f65]">
+                <span>點擊標記可開啟資訊卡並直接跳轉</span>
+                <span class="font-semibold text-[#1e4e68]">P. ${pageIdx + 1} / ${total}</span>
+              </div>
+            </div>
+          </div>
+        `;
+      }
+
       // 封底
       if (page.type === 'back') {
         return `
@@ -1363,6 +1574,9 @@
 
     function paintFinal(idx, mobile) {
       if (mobile) paintStatic(idx, null); else paintStatic(idx, idx + 1);
+      if (document.getElementById('italy-route-map')) {
+        setTimeout(initRouteMap, 60);
+      }
     }
 
     function faceHTML(idx, side) {
@@ -1776,5 +1990,7 @@
     renderSpread();
     cloudPull(false);
   </script>
+  <!-- Google Maps JavaScript API -->
+  <script async defer src="https://maps.googleapis.com/maps/api/js?key=AIzaSyCp29urYnt-XKLkBK_FXNLubMn0CLu4__8&callback=initRouteMap"></script>
 </body>
 </html>
