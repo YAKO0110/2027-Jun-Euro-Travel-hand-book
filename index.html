@@ -149,12 +149,18 @@
         min-height: auto;
         padding: 1.25rem;
       }
+      /* 修正手機版高度塌陷：不可使用 flex-basis: 0 */
+      .book-page > div {
+        flex: none;
+        min-height: auto;
+      }
       .book-page.left-page,
       .book-page.right-page {
         border-radius: 14px;
         border-right: none;
       }
       .page-scroll {
+        flex: none;
         overflow: visible;
         padding-right: 0;
       }
