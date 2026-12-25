@@ -639,19 +639,24 @@
         region: '台北 → 東京羽田',
         label: 'D1 6/11',
         shortTitle: 'D1 羽田轉機',
-        title: '台北 → 東京羽田過境',
+        title: '台北出發 → 東京羽田過境轉機',
         themeColor: '#1e4e68',
         palette: ['#1e4e68', '#3c6e89'],
         photoUrl: 'https://images.unsplash.com/photo-1503899036084-c55cdd92da26?auto=format&fit=crop&w=1000&q=80',
         caption: '東京羽田過境，開啟歐洲長途旅程',
-        stay: '東橫INN 東京羽田機場2號店（3間雙人房，已訂）',
-        transport: '長榮航空 BR190（16:20 TSA → 20:20 HND T3）',
-        logistics: '抵達羽田 T3 辦理入境並搭接駁車前往飯店，隔天一早前往 T3 航廈報到。',
+        stay: '東橫INN 東京羽田機場2號店（已預訂 3 間雙人房）',
+        transport: '長榮航空 BR190（16:20 TSA 起飛 → 20:20 抵達 HND T3）',
+        logistics: '抵達羽田 T3 辦理入境並搭接駁車前往飯店，隔天一早前往羽田 T3 航廈報到。',
         highlights: [
           {
-            time: '啟程',
-            name: '台北松山 → 東京羽田',
-            desc: '搭乘長榮 BR190（16:20–20:20）飛抵羽田機場第三航廈，輕鬆過境休息，為隔日飛往北歐哥本哈根儲備體力。'
+            time: '下午',
+            name: '台北松山 TSA → 東京羽田 HND（長榮航空 BR190）',
+            desc: '16:20 起飛 / 20:20 抵達羽田 T3，辦理入境並搭接駁車前往飯店。'
+          },
+          {
+            time: '晚間',
+            name: '入住：東橫INN 東京羽田機場2號店',
+            desc: '已預訂 3 間雙人房，隔天一早前往羽田 T3 航廈報到。'
           }
         ]
       },
@@ -668,14 +673,19 @@
         palette: ['#b85d3b', '#1e4e68'],
         photoUrl: 'https://images.unsplash.com/photo-1513622470522-26c3c8a854bc?auto=format&fit=crop&w=1000&q=80',
         caption: '新港運河區彩色木屋與北歐微風',
-        stay: 'City Hotel Nebo（3間雙人房，已訂）',
-        transport: 'SAS SK984（11:05 HND → 17:30 CPH）',
-        logistics: '行李是否在 CPH 提領，請於羽田報到時向櫃檯確認。',
+        stay: 'City Hotel Nebo（已訂）',
+        transport: 'SAS SK984 商務艙（11:05 HND → 17:30 CPH），搭火車約 15 分鐘到中央車站',
+        logistics: '行李是否在 CPH 提領，請向櫃檯確認。',
         highlights: [
           {
+            time: '11:05',
+            name: '東京羽田 HND → 哥本哈根 CPH（SAS SK984 商務艙）',
+            desc: '17:30 抵達，搭火車約 15 分鐘到中央車站。行李是否在 CPH 提領，請向櫃檯確認。'
+          },
+          {
             time: '傍晚',
-            name: '蒂沃利花園 & 新港運河區',
-            desc: '抵達後散步至哥本哈根經典地標蒂沃利花園，並前往色彩繽紛的新港運河區享用晚餐、調整時差。'
+            name: '哥本哈根市區散步 & 入住尼波城市酒店',
+            desc: '步行可達蒂沃利花園、新港運河區晚餐調整時差。'
           }
         ]
       },
@@ -692,14 +702,19 @@
         palette: ['#1e4e68', '#5b6d52'],
         photoUrl: 'https://images.unsplash.com/photo-1534445867742-43195f401b6c?auto=format&fit=crop&w=1000&q=80',
         caption: '南義普利亞大區門戶 — 巴里 Bari',
-        stay: 'bariairport（3間，已確認）',
-        transport: 'SAS SK687（17:00 → 19:10 MXP T1，轉 T2 重掛行李）→ easyJet U23531（22:05 → 23:45 BRI）',
-        logistics: '深夜 23:45 抵巴里，請先通知飯店晚到入住；MXP 需領行李搭接駁車到 T2 重掛託運。',
+        stay: 'bariairport（3 間，已確認）',
+        transport: 'SAS SK687（17:00 → 19:10 MXP T1，轉 T2 重掛）→ easyJet U23531（22:05 → 23:45 BRI）',
+        logistics: '深夜 23:45 抵達巴里，請先通知 bariairport 晚到入住。SAS 與 easyJet 若分開購票，MXP 需重新託運並換到第二航廈。',
         highlights: [
           {
-            time: '轉機日',
-            name: '前進南義普利亞大區',
-            desc: '經米蘭馬爾彭薩機場轉機，深夜飛抵巴里機場（BRI）後直接入住機場旁飯店休息。'
+            time: '17:00',
+            name: '哥本哈根 CPH → 米蘭 MXP T1（SAS SK687，19:10 抵達）',
+            desc: 'MXP 領行李，搭接駁車到 T2，重新託運 easyJet（約 21:25 前完成，以航空公司公告為準）。'
+          },
+          {
+            time: '22:05',
+            name: '米蘭 MXP T2 → 巴里 BRI（easyJet U23531，23:45 抵達）',
+            desc: '接機後入住 bariairport。'
           }
         ]
       },
@@ -711,24 +726,29 @@
         region: '普利亞海岸與童話山城',
         label: 'D4 6/14',
         shortTitle: 'D4 蘑菇屋懸崖',
-        title: '巴里基地一日遊：普利亞海岸與童話山城',
+        title: '【調整日】巴里基地一日遊：懸崖海灘 & 蘑菇屋聚落',
         themeColor: '#b85d3b',
         palette: ['#b85d3b', '#e0a96d'],
         photoUrl: 'https://images.unsplash.com/photo-1516483638261-f4dbaf036963?auto=format&fit=crop&w=1000&q=80',
         caption: '波利尼亞諾阿馬雷懸崖海灣與阿爾貝羅貝洛蘑菇屋',
-        stay: 'Hotel Excelsior Bari（3間，已確認）',
-        transport: '退房後 6 件大行李先寄放飯店；6 人包車 8 小時',
-        logistics: '從 bariairport 退房後先把 6 件大行李送到 Hotel Excelsior 寄放，再出發一日遊。',
+        stay: 'Hotel Excelsior Bari（3 間，已確認）',
+        transport: '退房後 6 件大行李先送飯店寄放，6 人包車一日遊',
+        logistics: '換飯店日：從 bariairport 退房，先把 6 件大行李送到 Hotel Excelsior 寄放，再出發一日遊（請包車司機一併安排）。',
         highlights: [
           {
-            time: '重點 1',
-            name: '波利尼亞諾阿馬雷 (Polignano a Mare)',
-            desc: 'Lama Monachile 懸崖峽灣海灘被兩側高聳的淺色石灰岩峭壁環抱，是南義最經典的明信片景色之一。從老橋 (Ponte di Polignano) 上俯瞰能拍到最完整的海岸線與蔚藍的亞得里亞海；附近的 Terrazza Santo Stefano 觀景台與多米尼科·莫杜尼奧紀念碑後方階梯，則是欣賞海天一線與峭壁跳水的好位置。老城區白牆巷弄交織著花草陽台、特色小店與手工冰淇淋店，充滿悠閒海濱度假氛圍。'
+            time: '09:00',
+            name: '出發前往波利尼亞諾阿馬雷 (Polignano a Mare)',
+            desc: '車程約 35 分鐘。走訪著名的 Lama Monachile 懸崖峽灣海灘、老城區白牆巷弄與海景露台拍照。'
           },
           {
-            time: '重點 2',
-            name: '阿爾貝羅貝洛 (Alberobello) 蘑菇屋聚落',
-            desc: '1996 年登錄為世界遺產，聚落內約有 1,400 棟圓錐形灰石屋頂、雪白牆身的「楚利建築 (Trulli)」，特色是不用灰泥，僅以當地石灰石塊乾砌堆疊而成。相傳 15 世紀村民為了規避領主按房屋數量徵收的重稅，故意不將屋頂封死；每當查稅官員來訪，抽掉核心基石即可讓屋頂崩塌成「尚未完工」的模樣。Rione Monti 區聚集大量改建為紀念品店與咖啡廳的蘑菇屋；Aia Piccola 區則保留更多純住宅與寧靜巷弄。'
+            time: '12:30',
+            name: '老城海鮮午餐或洞穴餐廳外圍景觀巡禮',
+            desc: '品嚐普利亞特色生食海鮮或義式帕尼尼、手工冰淇淋。'
+          },
+          {
+            time: '14:00',
+            name: '轉往阿爾貝羅貝洛 (Alberobello) 蘑菇屋聚落',
+            desc: '車程約 35 分鐘。漫步 Rione Monti 與 Aia Piccola 區超過千座圓錐石頂 Trulli 建築、參觀聖安東尼奧教堂，17:30 返回巴里。'
           }
         ]
       },
@@ -740,29 +760,29 @@
         region: '馬泰拉石窟古城',
         label: 'D5 6/15',
         shortTitle: 'D5 馬泰拉石窟',
-        title: '巴里 → 馬泰拉石窟古城 (Matera)',
+        title: '【調整日】巴里 → 馬泰拉石窟古城 (Matera)',
         themeColor: '#b85d3b',
         palette: ['#8d5524', '#b85d3b'],
         photoUrl: 'https://images.unsplash.com/photo-1523906834658-6e24ef2386f9?auto=format&fit=crop&w=1000&q=80',
         caption: '世界遺產薩西石窟與魔幻的萬家燈火夜景',
-        stay: 'Al Primo Vico（3間，已確認）',
-        transport: '09:30 包車直送飯店附近平面道路卸行李（約 1 小時）',
-        logistics: '包車直達洞穴飯店附近平面道路，免去窄軌私鐵搬運 6 件大行李上下樓梯的辛苦。',
+        stay: 'Al Primo Vico（3 間，已確認）',
+        transport: '09:30 由 6 人包車從巴里直送馬泰拉（約 1 小時），至離洞穴飯店最近平面道路卸行李',
+        logistics: 'Al Primo Vico 6/15–6/16 已確認。包車直送免去窄軌私鐵搬運行李上下樓梯的辛苦。',
         highlights: [
           {
-            time: '重點 1',
-            name: 'Sassi di Matera 石窟民居',
-            desc: '最早從舊石器時代（近 9,000 年前）就有人居住，當地居民就地開鑿火山凝灰岩打造穴居空間，是世界上最古老的石窟城市之一。曾為貧民窟，1950 年代居民遷移後一度荒廢，後因成為《耶穌受難記》等電影取景地並登錄世界遺產，蛻變為充滿設計感的洞窟旅館與餐廳聚落。'
+            time: '09:30',
+            name: '退房並搭乘 6 人包車前往馬泰拉',
+            desc: '直接將 6 件大行李載至馬泰拉飯店寄放，免去窄軌私鐵搬運行李上下樓梯的辛苦。'
           },
           {
-            time: '重點 2',
-            name: 'Sasso Barisano 與 Sasso Caveoso',
-            desc: '北側的 Sasso Barisano 區有許多修復完善的餐廳、飯店與馬泰拉主教座堂；南側的 Sasso Caveoso 保留較多原始穴居風貌，必看建於凝灰岩體上的伊德里斯聖母洞穴教堂 (Church of Saint Mary of Idris)、San Pietro Caveoso 教堂與穴居博物館 (Casa Grotta nei Sassi)。'
+            time: '11:30',
+            name: '探索 Sasso Barisano 石窟區與馬泰拉主教堂',
+            desc: '漫步千年石灰岩山城，參觀 Palombaro Lungo 地下蓄水池並登高俯瞰薩西石窟地貌。'
           },
           {
-            time: '重點 3',
-            name: '觀景與夜景',
-            desc: '傍晚推薦前往 Belvedere Murgia Timone 或市中心的 Belvedere Luigi Guerricchio 觀景台，夕陽西下、燈火點亮時宛如電影場景般魔幻。'
+            time: '16:00',
+            name: '漫步 Sasso Caveoso 洞穴區 & Murgia Timone 觀景台夜景',
+            desc: '傍晚時分石窟燈火陸續亮起，欣賞馬泰拉最魔幻的日落與萬家燈火夜景。'
           }
         ]
       },
@@ -779,19 +799,34 @@
         palette: ['#5b6d52', '#b85d3b'],
         photoUrl: 'https://images.unsplash.com/photo-1555992828-ca4dbe41d294?auto=format&fit=crop&w=1000&q=80',
         caption: '凝結在西元 79 年的龐貝古城與蘇連多夕陽',
-        stay: 'Casa Sorrentina（2間，已預訂）',
-        transport: '08:00 NCC 8–9 人座長軸包車（司機守車顧行李）',
-        logistics: '只背 30×30×15cm 內小包入龐貝古城，並攜帶護照正本核對實名制門票。',
+        stay: 'Casa Sorrentina（2 間，已預訂）',
+        transport: '08:00 NCC 長軸 8–9 人座包車（車程約 3 小時，逛龐貝時司機全程守車）',
+        logistics: '6 件大行李鎖後車廂；只背 30×30×15cm 內小包入園，護照正本核對實名門票。',
         highlights: [
           {
-            time: '重點 1',
-            name: '龐貝古城 (Pompeii)',
-            desc: '西元 79 年維蘇威火山猛烈爆發，火山灰與碎屑將繁華的古羅馬城市瞬間掩埋，意外將兩千年前的街道、商店、浴場與壁畫完好保存至今。參觀重點包含昔日政治宗教商業中心「中央市政廣場 (Forum)」（周邊有歷史可追溯至公元前 6 世紀的阿波羅神殿）、大浴場、洗衣店、精緻壁畫別墅，以及將石膏灌入火山灰空殼還原的罹難者模型。'
+            time: '08:00',
+            name: '包車從馬泰拉出發前往龐貝',
+            desc: '車程約 3 小時，建議準時出發。'
           },
           {
-            time: '重點 2',
-            name: '蘇連多 (Sorrento) Villa Comunale 公園',
-            desc: '座落在海邊懸崖上的公園，是傍晚眺望那不勒斯灣與維蘇威火山日落的絕佳地點，隨後可沿著熱鬧的 Corso Italia 大街散步用餐。'
+            time: '11:00',
+            name: '參觀龐貝古城 (Porta Marina 入口)',
+            desc: '約 2.5 小時；實名限流門票請先上官網預訂。'
+          },
+          {
+            time: '13:30',
+            name: '龐貝鎮午餐',
+            desc: 'Ventuno grammi 或 Bistrot Fratelli Cannavacciuolo。'
+          },
+          {
+            time: '15:00',
+            name: '前往蘇連多辦理入住',
+            desc: '車程約 45 分鐘。'
+          },
+          {
+            time: '17:30',
+            name: 'Villa Comunale 公園看火山夕陽、Corso Italia 晚餐',
+            desc: '21:00 前返回住宿。'
           }
         ]
       },
@@ -809,28 +844,38 @@
         photoUrl: 'https://images.unsplash.com/photo-1533105079780-92b9be482077?auto=format&fit=crop&w=1000&q=80',
         caption: '1997 年世界文化遺產 — SS163 海岸公路絕景',
         stay: 'Casa Sorrentina（續住第 2 晚）',
-        transport: 'NCC 私人包車一日遊（約 9–10 小時，無大行李輕裝）',
-        logistics: '1997 年列為世界文化遺產，以陡峭懸崖、蜿蜒的 SS163 海岸公路與彩色小鎮聞名。',
+        transport: 'NCC 私人包車一日遊（約 9–10 小時，無大行李輕裝日）',
+        logistics: '福羅瑞峽灣大橋依現場可否停車彈性停靠。',
         highlights: [
           {
-            time: '重點 1',
-            name: '波西塔諾 (Positano)',
-            desc: '阿瑪菲海岸最具代表性的明信片小鎮，繽紛房舍沿懸崖階梯直落大海灘，沿途充滿精品服飾店、手工皮革涼鞋與檸檬製品小店。'
+            time: '08:30',
+            name: '蘇連多出發前往波西塔諾',
+            desc: '車程約 1 小時。'
           },
           {
-            time: '重點 2',
-            name: '福羅瑞峽灣大橋 (Fiordo di Furore)',
-            desc: '停靠快拍峽灣絕景（依現場可否停車彈性安排）。'
+            time: '09:30',
+            name: '波西塔諾階梯山城與大海灘',
+            desc: '漫步至 11:00。'
           },
           {
-            time: '重點 3',
-            name: '阿瑪菲 (Amalfi)',
-            desc: '中世紀曾是繁榮的航海共和國與海岸歷史中心。廣場上宏偉的阿瑪菲主教座堂融合拜占庭與諾曼風格，街道旁有著名的手工造紙店。'
+            time: '11:00',
+            name: '福羅瑞峽灣大橋 (Fiordo di Furore) 快拍',
+            desc: '停靠約 10 分鐘，依現場可否停車。'
           },
           {
-            time: '重點 4',
-            name: '拉維洛 (Ravello)',
-            desc: '位於海岸高處的靜謐山城，以高空懸崖花園與夏季音樂節著稱。必訪魯佛羅別墅 (Villa Rufolo) 或辛波乃別墅 (Villa Cimbrone)，俯瞰整片第勒尼安海。'
+            time: '11:45',
+            name: '阿瑪菲主教座堂、手工紙店、海鮮午餐',
+            desc: '停留至 14:30。'
+          },
+          {
+            time: '14:30',
+            name: '拉維洛 Ravello 別墅花園',
+            desc: '魯佛羅或辛波乃別墅。'
+          },
+          {
+            time: '16:45',
+            name: '返回蘇連多市區晚餐',
+            desc: '約 18:15 抵達。'
           }
         ]
       },
@@ -847,19 +892,34 @@
         palette: ['#b85d3b', '#c97b63'],
         photoUrl: 'https://images.unsplash.com/photo-1542820229-081e0c12af0b?auto=format&fit=crop&w=1000&q=80',
         caption: '拿坡里海濱城堡與世界文化遺產正宗披薩',
-        stay: 'H22 Hotel（3間，已確認）',
-        transport: '11:30 NCC 單程接駁直達拿坡里飯店（約 1 小時 15 分）',
-        logistics: '蘇連多飯店門口直達拿坡里住宿，免搬大行李轉車。',
+        stay: 'H22 Hotel（3 間，已確認）',
+        transport: 'NCC 單程接駁（約 1 小時 15 分），蘇連多飯店門口直達拿坡里住宿',
+        logistics: '蘇連多飯店門口直達拿坡里住宿，免搬行李。',
         highlights: [
           {
-            time: '晨間',
-            name: '喬凡娜女王浴場與檸檬伴手禮',
-            desc: '晨間在蘇連多海岸步道輕鬆散步，並採買在地知名的檸檬酒與伴手禮。'
+            time: '09:00',
+            name: '喬凡娜女王浴場散步、採買檸檬伴手禮',
+            desc: '至 11:30。'
           },
           {
-            time: '午後',
-            name: '正宗拿坡里披薩與老城地標',
-            desc: '抵達拿坡里後品嚐正宗拿坡里披薩（Da Michele 或 Sorbillo），並走訪翁貝托一世拱廊、平民表決廣場、新堡與海濱的蛋堡。'
+            time: '11:30',
+            name: '退房並包車前往拿坡里，飯店放行李',
+            desc: '約 12:45 抵達。'
+          },
+          {
+            time: '14:00',
+            name: '正宗拿坡里披薩',
+            desc: 'Da Michele 或 Sorbillo。'
+          },
+          {
+            time: '15:30',
+            name: '翁貝托一世拱廊、平民表決廣場、新堡、蛋堡海濱',
+            desc: '至 19:00。'
+          },
+          {
+            time: '19:30',
+            name: '拿坡里傳統晚餐',
+            desc: '至 21:30。'
           }
         ]
       },
@@ -876,19 +936,34 @@
         palette: ['#1b2a4a', '#1e4e68'],
         photoUrl: 'https://images.unsplash.com/photo-1474487548417-781cb71495f3?auto=format&fit=crop&w=1000&q=80',
         caption: '經典義鐵 Intercity Notte 1955 臥鋪之旅',
-        stay: 'Intercity Notte 1955（3 間雙人臥鋪包廂 Vagone Letto，待搶訂）',
-        transport: '傍晚分搭 2 台計程車赴中央車站；23:06 發車赴西西里',
-        logistics: '白天行李寄放飯店櫃檯；聖塞維諾小堂須提前預約時段。',
+        stay: 'Intercity Notte 1955（3 間雙人臥鋪包廂）',
+        transport: '傍晚分搭 2 台計程車至 Napoli Centrale；23:06 發車赴西西里',
+        logistics: '白天行李寄放飯店櫃檯。約 23:06 發車、隔日 06:47 抵 Taormina-Giardini（2027 時刻表公布後再確認）。',
         highlights: [
           {
-            time: '重點 1',
+            time: '09:30',
             name: '拿坡里國家考古博物館 (MANN)',
-            desc: '保存了大量從龐貝古城與赫庫蘭尼姆出土的真品壁畫、馬賽克鑲嵌畫與雕像，逛完龐貝後再來對照能更完整拼湊古羅馬藝術全貌。'
+            desc: '龐貝真品壁畫與馬賽克。'
           },
           {
-            time: '重點 2',
-            name: '老城區與聖塞維諾小堂',
-            desc: 'Spaccanapoli 老街吃現烤貝殼酥，提前預約聖塞維諾小堂欣賞鬼斧神工的大理石雕塑《蒙紗的基督》，或選擇地下城導覽。'
+            time: '12:30',
+            name: 'Spaccanapoli 老城午餐 + 現烤貝殼酥',
+            desc: '至 14:30。'
+          },
+          {
+            time: '15:00',
+            name: '聖塞維諾小堂《蒙紗的基督》或地下城導覽',
+            desc: '小堂須提早預約時段。'
+          },
+          {
+            time: '17:30',
+            name: '回飯店領行李，車站周邊晚餐與採買',
+            desc: '分搭 2 台計程車前往中央車站。'
+          },
+          {
+            time: '23:06',
+            name: '搭乘 Intercity Notte 1955 臥鋪火車',
+            desc: '21:30 起進站候車；直達西西里。'
           }
         ]
       },
@@ -900,24 +975,29 @@
         region: '陶爾米納山城',
         label: 'D10 6/20',
         shortTitle: 'D10 陶爾米納',
-        title: '陶爾米納山城 (Taormina)',
+        title: '【調整日】凌晨火車渡輪橫渡海峽 → 陶爾米納山城 (Taormina)',
         themeColor: '#1e4e68',
         palette: ['#1e4e68', '#5b6d52'],
         photoUrl: 'https://images.unsplash.com/photo-1520175480921-4edfa2983e0f?auto=format&fit=crop&w=1000&q=80',
         caption: '古希臘露天劇場遠眺愛奧尼亞海與埃特納火山',
-        stay: 'Innpiero（3間，已確認）',
-        transport: '凌晨火車駛上渡輪橫渡墨西拿海峽；約 06:47 抵山腳車站，叫 2 台計程車上山寄放行李',
-        logistics: '抵達後可先品嚐經典 Granita 冰沙配熱呼呼的 Brioche 圓麵包。',
+        stay: 'Innpiero（3 間，已確認）',
+        transport: '凌晨火車駛上渡輪橫渡墨西拿海峽；06:47 抵 Taormina-Giardini 叫 2 台計程車上山',
+        logistics: '凌晨火車會在 Villa San Giovanni 駛上火車渡輪橫渡墨西拿海峽。6 人帶行李直接叫 2 台計程車上山至飯店寄放最省力！',
         highlights: [
           {
-            time: '重點 1',
-            name: '古希臘露天劇場 (Teatro Antico di Taormina)',
-            desc: '依山而建的千年劇場，後經羅馬時期改建。最大魅力在於將古老劇場遺址、遠方壯麗的埃特納火山與山腳下湛藍的愛奧尼亞海收進同一個畫面裡，德國文豪歌德 1787 年造訪時曾被深深震撼並寫進《義大利之旅》。'
+            time: '07:15',
+            name: '抵達陶爾米納山城並寄放行李、享用西西里早餐',
+            desc: '推薦品嚐經典 Granita 冰沙配熱呼呼的 Brioche 圓麵包。'
           },
           {
-            time: '重點 2',
-            name: '山城與海岸',
-            desc: '沿翁貝托一世大道漫步至四月九日廣場看海景，品嚐經典 Granita 冰沙配熱呼呼的 Brioche 圓麵包，下午搭纜車前往美麗島 (Isola Bella) 欣賞心形連島沙洲。'
+            time: '09:30',
+            name: '參觀古希臘露天劇場 (Teatro Antico di Taormina)',
+            desc: '趁早光線最佳時入場，以愛奧尼亞海與埃特納火山為背景的千年劇場遺址。'
+          },
+          {
+            time: '14:00',
+            name: '翁貝托一世大道、四月九日廣場 & 纜車下美麗島 (Isola Bella)',
+            desc: '下午可搭纜車下海岸線散步，欣賞心形連島沙洲美景。'
           }
         ]
       },
@@ -929,24 +1009,34 @@
         region: '陶爾米納 → 卡塔尼亞 → 巴勒莫',
         label: 'D11 6/21',
         shortTitle: 'D11 卡塔尼亞',
-        title: '陶爾米納 → 卡塔尼亞 → 巴勒莫',
+        title: '【調整日】陶爾米納 → 卡塔尼亞市集巡禮 → 傍晚直達巴士赴巴勒莫',
         themeColor: '#b85d3b',
         palette: ['#b85d3b', '#5b6d52'],
         photoUrl: 'https://images.unsplash.com/photo-1534445867742-43195f401b6c?auto=format&fit=crop&w=1000&q=80',
         caption: '火山岩打造的卡塔尼亞魚市場與巴洛克廣場',
-        stay: 'White（3間，已確認）',
-        transport: '上午國鐵至卡塔尼亞（約 45 分鐘）；18:00 搭 SAIS 直達巴士赴巴勒莫（約 2 小時 40 分）',
-        logistics: '6 件行李寄放車站或巴士站旁，傍晚取行李過馬路即上巴士。',
+        stay: 'White（3 間，已確認）',
+        transport: '09:30 國鐵至 Catania Centrale（約 45 分鐘）；18:00 SAIS 直達巴士赴巴勒莫（約 2 小時 40 分）',
+        logistics: '零浪費行李動線：6 件行李寄放在車站內或正對面 Via Archimede 的 SAIS 巴士總站旁，傍晚取行李過馬路即上巴士。',
         highlights: [
           {
-            time: '重點 1',
-            name: '卡塔尼亞魚市場 (La Pescheria)',
-            desc: '緊鄰大教堂廣場，是西西里最熱鬧接地氣的傳統市場，攤販叫賣新鮮漁獲，周邊小店可大啖現炸海鮮與西西里炸飯糰 (Arancini)。'
+            time: '09:30',
+            name: '搭火車前往卡塔尼亞 (Catania) 並寄放行李',
+            desc: '車次密集，沿途欣賞海岸火山岩景觀。'
           },
           {
-            time: '重點 2',
-            name: '大教堂廣場與埃特納大街',
-            desc: '廣場中央佇立著以黑色火山岩雕刻而成的大象噴泉，是城市象徵；隨後漫步主要商業街 Via Etnea 與貝里尼花園，並在百年名店 Savia 品嚐瑞可塔起司捲 (Cannoli)。'
+            time: '10:45',
+            name: '卡塔尼亞魚市場 (La Pescheria)、大教堂廣場與大象噴泉',
+            desc: '體驗西西里最熱鬧接地氣的傳統市場，午餐大啖現炸海鮮與西西里炸飯糰 (Arancini)。'
+          },
+          {
+            time: '14:30',
+            name: '漫步埃特納大街 (Via Etnea) & 貝里尼花園',
+            desc: '品嚐百年名店 Savia 的瑞可塔起司捲 (Cannoli)。'
+          },
+          {
+            time: '18:00',
+            name: '搭乘 SAIS Autolinee 直達巴士前往首府巴勒莫 (Palermo)',
+            desc: '約 20:40 抵達巴勒莫中央車站附近飯店入住。'
           }
         ]
       },
@@ -955,32 +1045,32 @@
         type: 'day',
         dayNum: 12,
         date: '6/22 (二)',
-        region: '巴勒莫 → 米蘭',
+        region: '巴勒莫 → 米蘭 LIN',
         label: 'D12 6/22',
         shortTitle: 'D12 巴勒莫',
-        title: '巴勒莫文化巡禮 → 晚班機直飛米蘭',
+        title: '【調整日】巴勒莫文化巡禮 → 晚班機 AZ1790 直飛米蘭 LIN',
         themeColor: '#b85d3b',
         palette: ['#9c4a2d', '#d4a373'],
         photoUrl: 'https://images.unsplash.com/photo-1543429258-c5ca3e1c910f?auto=format&fit=crop&w=1000&q=80',
         caption: '融合拜占庭、諾曼與阿拉伯藝術的西西里首府',
-        stay: 'Easylife - Schiaparelli 2（第 1 晚，已訂）',
-        transport: '16:45 領行李搭機場快線至 PMO；ITA AZ1790（19:20 → 20:55 米蘭 LIN），轉地鐵 M4 或包車至公寓',
-        logistics: '帕拉提那禮拜堂建議提前預約門票。',
+        stay: 'Easylife - Schiaparelli 2（已訂第 1 晚）',
+        transport: '16:45 領行李搭機場巴士／快線至 PMO；ITA AZ1790（19:20 → 20:55 LIN），轉地鐵 M4 或包車 20 分鐘',
+        logistics: '退房後行李寄放巴勒莫飯店。降落米蘭市區旁「利納特機場 LIN」進市區超快！',
         highlights: [
           {
-            time: '重點 1',
-            name: '諾曼王宮與帕拉提那禮拜堂 (Palazzo dei Normanni & Cappella Palatina)',
-            desc: '12 世紀西西里國王羅傑二世主持興建，完美展現「阿拉伯—諾曼—拜占庭」三文明融合。二樓禮拜堂牆面佈滿金碧輝煌的拜占庭聖經馬賽克鑲嵌畫，抬頭則是伊斯蘭風格彩繪木造蜂巢狀天花板。'
+            time: '09:00',
+            name: '諾曼王宮 (Palazzo dei Normanni) & 帕拉提那禮拜堂',
+            desc: '欣賞拜占庭、諾曼與阿拉伯藝術融合的璀璨金色馬賽克壁畫（建議提前預約門票）。'
           },
           {
-            time: '重點 2',
-            name: '巴勒莫主教座堂、四首歌廣場與普雷托利亞噴泉',
-            desc: '主教座堂融合多文明建築風格；四首歌廣場四個轉角呈現對稱巴洛克雕像立面，緊鄰的普雷托利亞噴泉以豐富大理石雕塑聞名。'
+            time: '11:30',
+            name: '巴勒莫主教座堂 (Cattedrale di Palermo) & 四首歌廣場',
+            desc: '參觀融合多文明建築風格的大教堂，並走訪巴洛克式四首歌廣場與普雷托利亞噴泉。'
           },
           {
-            time: '重點 3',
-            name: 'Ballarò 傳統市場與馬西莫劇院',
-            desc: '市場內充滿庶民小吃與市井活力；馬西莫劇院 (Teatro Massimo) 為義大利最大歌劇院，其新古典主義大階梯是電影《教父3》經典拍攝場景。'
+            time: '14:00',
+            name: 'Ballarò 傳統市場午餐 & 馬西莫劇院 (Teatro Massimo)',
+            desc: '《教父3》經典階梯取景地拍照，16:45 領行李前往 PMO 機場搭機返抵米蘭。'
           }
         ]
       },
@@ -992,29 +1082,24 @@
         region: '米蘭 Milan',
         label: 'D13 6/23',
         shortTitle: 'D13 米蘭經典',
-        title: '米蘭市區經典一日遊',
+        title: '米蘭市區經典一日遊：大教堂與《最後的晚餐》',
         themeColor: '#5b6d52',
         palette: ['#5b6d52', '#1e4e68'],
         photoUrl: 'https://images.unsplash.com/photo-1513581166391-887a96ddeafd?auto=format&fit=crop&w=1000&q=80',
         caption: '哥德式尖塔石林米蘭大教堂與時尚迴廊',
-        stay: 'Easylife - Schiaparelli 2（第 2 晚，已訂）',
-        transport: '米蘭地鐵 48h 券',
-        logistics: '《最後的晚餐》採嚴格限流保護，務必依官網開放日提前預約。',
+        stay: 'Easylife - Schiaparelli 2（已訂第 2 晚）',
+        transport: '米蘭市區地鐵／步行',
+        logistics: '務必提前搶訂《最後的晚餐》參觀時段。',
         highlights: [
           {
-            time: '重點 1',
-            name: '米蘭大教堂 (Duomo di Milano) 與艾曼紐二世迴廊',
-            desc: '著名哥德式建築，推薦登頂欣賞如石林般的尖塔與雕像；緊鄰的迴廊是挑高玻璃穹頂的華麗購物長廊。'
+            time: '上午',
+            name: '米蘭大教堂 (Duomo di Milano) 登頂 & 艾曼紐二世迴廊',
+            desc: '欣賞哥德式尖塔石林與精品長廊。'
           },
           {
-            time: '重點 2',
-            name: '恩寵聖母教堂《最後的晚餐》',
-            desc: '達文西於 15 世紀繪製的傳世壁畫，採嚴格限流保護，務必提前預約。'
-          },
-          {
-            time: '重點 3',
-            name: '斯福爾扎古堡與運河區 (Navigli)',
-            desc: '古堡見證米蘭文藝復興輝煌；傍晚前往運河區水岸酒吧體驗開胃酒 (Aperitivo) 文化。'
+            time: '下午',
+            name: '恩寵聖母教堂《最後的晚餐》 & 斯福爾扎古堡',
+            desc: '務必提前搶訂《最後的晚餐》參觀時段，傍晚至運河區 (Navigli) 享受開胃酒晚餐。'
           }
         ]
       },
@@ -1026,19 +1111,19 @@
         region: '科莫湖 Lake Como',
         label: 'D14 6/24',
         shortTitle: 'D14 科莫湖',
-        title: '科莫湖 (Lake Como) 一日遊',
+        title: '科莫湖 (Lake Como) 湖光山色一日遊',
         themeColor: '#1e4e68',
         palette: ['#1e4e68', '#5b6d52'],
         photoUrl: 'https://images.unsplash.com/photo-1536663815808-535e2280d2c2?auto=format&fit=crop&w=1000&q=80',
         caption: '阿爾卑斯山腳下的寶石 — 瓦倫納與貝拉焦',
-        stay: 'Easylife - Schiaparelli 2（第 3 晚，已訂）',
-        transport: '火車與湖區渡輪來回',
-        logistics: '傍晚返回米蘭整理戰利品與行李，準備隔日退稅搭機。',
+        stay: 'Easylife - Schiaparelli 2（已訂第 3 晚）',
+        transport: '火車約 1 小時抵瓦倫納，轉搭湖區渡輪來回',
+        logistics: '傍晚返回米蘭整理戰利品，準備隔日退稅搭機。',
         highlights: [
           {
             time: '全日',
-            name: '瓦倫納 (Varenna) 與貝拉焦 (Bellagio)',
-            desc: '從米蘭搭火車約 1 小時抵達湖畔山城「瓦倫納 (Varenna)」，色彩繽紛房舍緊貼湖水而建；再轉乘渡輪前往素有「科莫湖明珠」之稱的「貝拉焦 (Bellagio)」，在石階巷弄與阿爾卑斯群山倒影中為 16 日旅程畫下完美句點。'
+            name: '米蘭中央車站 → 瓦倫納 (Varenna) & 貝拉焦 (Bellagio)',
+            desc: '搭火車約 1 小時抵瓦倫納，轉搭湖區渡輪暢遊科莫湖最美小鎮貝拉焦，傍晚返回米蘭整理戰利品。'
           }
         ]
       },
@@ -1050,19 +1135,24 @@
         region: '米蘭 → 哥本哈根轉機',
         label: 'D15 6/25',
         shortTitle: 'D15 退稅返程',
-        title: '米蘭 MXP 退稅搭機返亞洲',
+        title: '米蘭 MXP 退稅搭機 → 哥本哈根轉機返亞洲',
         themeColor: '#5b6d52',
         palette: ['#3d4a3a', '#1e4e68'],
         photoUrl: 'https://images.unsplash.com/photo-1436491865332-7a61a109cc05?auto=format&fit=crop&w=1000&q=80',
         caption: '滿載南義陽光與美好回憶，啟程飛回亞洲',
-        stay: '機上過夜',
-        transport: 'SK684（09:20 MXP → 11:25 CPH）→ SK983（12:45 CPH → 次日 07:55 HND）',
-        logistics: '06:00 出發赴 MXP T1 退稅登機。',
+        stay: '機上過夜｜SAS 長程航班',
+        transport: 'SK684（09:20 MXP → 11:25 CPH）→ SK983（12:45 CPH → 次日 07:55 抵羽田）',
+        logistics: '09:20 起飛，建議 07:00 前到機場辦理退稅與登機。',
         highlights: [
           {
             time: '06:00',
-            name: 'MXP T1 退稅與長程航班',
-            desc: '提早抵達米蘭馬爾彭薩機場辦理退稅手續與登機，經哥本哈根轉機飛往東京羽田。'
+            name: '出發前往米蘭 MXP T1，辦理退稅與登機',
+            desc: '09:20 起飛，建議 07:00 前到機場。'
+          },
+          {
+            time: '09:20',
+            name: 'MXP → CPH (SK684) → 東京羽田 (SK983)',
+            desc: '11:25 抵 CPH，12:45 轉機，6/26 07:55 抵羽田。'
           }
         ]
       },
@@ -1079,14 +1169,14 @@
         palette: ['#b85d3b', '#1e4e68'],
         photoUrl: 'https://images.unsplash.com/photo-1469854523086-cc02fe5d8800?auto=format&fit=crop&w=1000&q=80',
         caption: 'Home Sweet Home — 珍藏 2027 盛夏義大利之旅',
-        stay: '甜蜜的家',
-        transport: '長榮 BR189（10:50 HND → 13:30 TSA）',
-        logistics: '07:55 抵羽田，13:30 平安返抵台北松山機場。',
+        stay: '甜蜜的家｜台北',
+        transport: '長榮航空 BR189（10:50 HND → 13:30 TSA）',
+        logistics: '07:55 抵羽田，13:30 抵台北。',
         highlights: [
           {
             time: '10:50',
-            name: '返抵台北',
-            desc: '搭乘長榮 BR189 返回台北松山機場，圓滿結束 16 日義大利南部與西西里島旅程。'
+            name: '東京羽田 HND → 台北松山 TSA（長榮 BR189）',
+            desc: '07:55 抵羽田，13:30 抵台北。'
           }
         ]
       },
@@ -1098,10 +1188,10 @@
         title: '旅程圓滿結束｜期待下一趟冒險',
         subtitle: 'Arrivederci, Bella Italia!',
         reminders: [
-          '🧳 6 件大行李策略：6/14 巴里換飯店先寄放、6/16 龐貝包車司機全程守車、6/19 拿坡里寄櫃檯、6/21 卡塔尼亞寄車站或巴士站。',
-          '🎫 必搶預約票券：6/19 Intercity Notte 1955 臥鋪包廂、6/22 ITA AZ1790 巴勒莫飛米蘭、龐貝實名門票、聖塞維諾小堂、帕拉提那禮拜堂、米蘭《最後的晚餐》與大教堂登頂。',
+          '🧳 6 件大行李策略：6/14 巴里換飯店先送 Hotel Excelsior 寄放、6/15 包車直送馬泰拉平面道路、6/16 龐貝包車司機守車、6/19 拿坡里寄櫃檯、6/21 卡塔尼亞寄車站或 SAIS 巴士總站旁。',
+          '🎫 必搶預約票券：6/16 龐貝實名門票、6/19 Intercity Notte 1955 臥鋪包廂、聖塞維諾小堂、6/22 帕拉提那禮拜堂與 ITA AZ1790、米蘭《最後的晚餐》與大教堂登頂。',
           '🪪 護照與小包規定：龐貝古城需攜帶護照正本核對實名門票，並僅能背 30×30×15cm 內隨身小包入園。',
-          '✈️ 轉機提醒：6/13 米蘭 MXP T1 領行李轉 T2 重掛 easyJet；6/25 回程提早 07:00 前到 MXP T1 辦理退稅。'
+          '✈️ 轉機提醒：6/13 米蘭 MXP T1 領行李轉 T2 重掛 easyJet（約 21:25 前完成）；6/25 回程建議 07:00 前到 MXP T1 辦理退稅。'
         ]
       }
     ];
@@ -1991,6 +2081,6 @@
     cloudPull(false);
   </script>
   <!-- Google Maps JavaScript API -->
-  <script async defer src="https://maps.googleapis.com/maps/api/js?key=AIzaSyCp29urYnt-XKLkBK_FXNLubMn0CLu4__8&callback=initRouteMap"></script>
+  <script async defer src="https://maps.googleapis.com/maps/api/js?key=AIzaSyB7lkILkqTU09kZKPaeY1LE0L0fysBwRwg&callback=initRouteMap"></script>
 </body>
 </html>
